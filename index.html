@@ -5,208 +5,270 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Palubní lístek - Narozeninové překvapení</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&family=Open+Sans:wght@400;700&family=Space+Mono:wght@400;700&display=swap');
+
         body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             background-color: #ffffff;
+            font-family: 'Open Sans', Arial, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
         }
+
         .ticket {
-            background: #fff;
+            background-color: #fff;
             width: 850px;
-            height: 280px;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            height: 300px;
             display: flex;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             position: relative;
-            border: 2px solid #d4af37; /* Zlatý rámeček */
-            overflow: hidden;
+            border: 1px solid #999;
         }
-        .ticket-left {
-            padding: 25px;
-            width: 70%;
-            border-right: 3px dashed #d4af37;
+
+        .main-part {
+            width: 72%;
+            border-right: 2px dashed #999;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            position: relative;
             box-sizing: border-box;
         }
-        .ticket-right {
-            padding: 25px;
-            width: 30%;
-            background-color: #faf8f5;
+
+        .stub-part {
+            width: 28%;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
             box-sizing: border-box;
         }
+
         .header {
+            background-color: #003366;
+            color: white;
+            padding: 10px 20px;
             display: flex;
             justify-content: space-between;
-            align-items: flex-end;
-            border-bottom: 2px solid #f0f0f0;
-            padding-bottom: 10px;
+            align-items: center;
+            height: 35px;
         }
+
         .header h1 {
             margin: 0;
-            font-size: 26px;
-            color: #222;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-        }
-        .airline {
-            font-size: 16px;
-            color: #d4af37;
-            font-weight: bold;
-            text-transform: uppercase;
+            font-size: 18px;
             letter-spacing: 2px;
+            font-weight: 700;
+            text-transform: uppercase;
         }
+
+        .header .logo {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            padding: 20px 20px 10px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
         .row {
             display: flex;
             justify-content: space-between;
-            margin-top: 15px;
+            margin-bottom: 15px;
         }
-        .field {
+
+        .box {
             display: flex;
             flex-direction: column;
         }
+
         .label {
-            font-size: 11px;
-            color: #888;
+            font-size: 10px;
+            color: #555;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
+            font-weight: 700;
         }
+
         .value {
-            font-size: 22px;
-            color: #111;
-            font-weight: bold;
+            font-family: 'Space Mono', monospace;
+            font-size: 16px;
+            color: #000;
+            font-weight: 700;
             text-transform: uppercase;
         }
-        .value.name {
-            font-size: 26px;
-            color: #d4af37;
+
+        .value.large {
+            font-size: 20px;
         }
-        .value.dest {
-            font-size: 22px;
-            border-bottom: 2px solid #111;
-            min-width: 250px;
-            height: 26px;
+
+        .value.xlarge {
+            font-size: 28px;
+        }
+
+        .dest-line {
             display: inline-block;
+            width: 220px;
+            border-bottom: 2px solid #000;
+            height: 20px;
         }
-        .flight-info {
-            background-color: #f9f9f9;
+
+        .stub-header {
+            background-color: #003366;
+            color: white;
+            height: 35px;
             padding: 10px 15px;
-            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .stub-content {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .stub-content .label {
+            font-size: 9px;
+            margin-bottom: 2px;
+        }
+
+        .stub-content .value {
+            font-size: 14px;
+        }
+
+        .barcode {
+            font-family: 'Libre Barcode 39', cursive;
+            font-size: 45px;
+            color: #000;
+            align-self: flex-start;
+            margin-top: auto;
+            line-height: 1;
+        }
+        
+        .bottom-bar {
+            background-color: #f0f0f0;
+            border-top: 1px solid #ddd;
+            padding: 8px 20px;
+            font-size: 11px;
+            color: #444;
             display: flex;
             justify-content: space-between;
-            margin-top: 15px;
+            font-family: 'Space Mono', monospace;
         }
-        .flight-info .value {
-            font-size: 16px;
-        }
-        /* Pravá část (útržek) */
-        .right-title {
+
+        .stub-bottom {
+            background-color: #f0f0f0;
+            border-top: 1px solid #ddd;
+            padding: 8px 15px;
+            font-size: 10px;
+            color: #444;
             text-align: center;
-            font-weight: bold;
-            color: #d4af37;
-            letter-spacing: 2px;
-            font-size: 18px;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
-        }
-        .barcode {
-            text-align: center;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 35px;
-            letter-spacing: -3px;
-            transform: scaleY(1.5);
-            margin-top: 25px;
-            color: #222;
-        }
-        .icon-plane {
-            font-size: 24px;
-            margin: 0 15px;
-            color: #d4af37;
+            font-family: 'Space Mono', monospace;
         }
     </style>
 </head>
 <body>
 
     <div class="ticket">
-        <!-- Levá hlavní část letenky -->
-        <div class="ticket-left">
+        <div class="main-part">
             <div class="header">
+                <div class="logo">GLOBAL AIRLINES ✈</div>
                 <h1>Boarding Pass</h1>
-                <div class="airline">Birthday Airlines</div>
             </div>
             
-            <div class="row">
-                <div class="field" style="width: 100%;">
-                    <span class="label">Jméno cestujícího / Passenger Name</span>
-                    <span class="value name">Kristýna Truhlářová</span>
+            <div class="content">
+                <div class="row">
+                    <div class="box" style="width: 100%;">
+                        <span class="label">Name of Passenger</span>
+                        <span class="value large">TRUHLAROVA / KRISTYNA</span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="box" style="width: 45%;">
+                        <span class="label">From</span>
+                        <span class="value large">PRAGUE (PRG)</span>
+                    </div>
+                    <div class="box" style="width: 45%;">
+                        <span class="label">To</span>
+                        <span class="value large dest-line"></span>
+                    </div>
+                </div>
+
+                <div class="row" style="margin-bottom: 0;">
+                    <div class="box">
+                        <span class="label">Flight</span>
+                        <span class="value">GA-030</span>
+                    </div>
+                    <div class="box">
+                        <span class="label">Date</span>
+                        <span class="value">OPEN</span>
+                    </div>
+                    <div class="box">
+                        <span class="label">Time</span>
+                        <span class="value">ANY</span>
+                    </div>
+                    <div class="box">
+                        <span class="label">Gate</span>
+                        <span class="value">TBD</span>
+                    </div>
+                    <div class="box">
+                        <span class="label">Seat</span>
+                        <span class="value xlarge">VIP</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="row">
-                <div class="field">
-                    <span class="label">Odkud / From</span>
-                    <span class="value">Praha (PRG)</span>
-                </div>
-                <div class="field" style="text-align: center; display: flex; justify-content: center; align-items: center;">
-                    <span class="icon-plane">✈</span>
-                </div>
-                <div class="field">
-                    <span class="label">Kam / To</span>
-                    <span class="value dest"></span>
-                </div>
-            </div>
-
-            <div class="flight-info">
-                <div class="field">
-                    <span class="label">Let / Flight</span>
-                    <span class="value">HAPPY-30</span>
-                </div>
-                <div class="field">
-                    <span class="label">Datum / Date</span>
-                    <span class="value">Dle výběru</span>
-                </div>
-                <div class="field">
-                    <span class="label">Třída / Class</span>
-                    <span class="value">First Class</span>
-                </div>
-                <div class="field">
-                    <span class="label">Gate</span>
-                    <span class="value">VIP</span>
-                </div>
+            <div class="bottom-bar">
+                <span>PNR: <strong>HBD30Y</strong></span>
+                <span>ETKT: <strong>012 3030303030</strong></span>
+                <span>SEQ: <strong>001</strong></span>
             </div>
         </div>
 
-        <!-- Pravá odtrhávací část -->
-        <div class="ticket-right">
-            <div>
-                <div class="right-title">PALUBNÍ LÍSTEK</div>
-                <div class="field" style="margin-bottom: 10px;">
-                    <span class="label">Cestující</span>
-                    <span class="value" style="font-size: 14px;">K. Truhlářová</span>
+        <div class="stub-part">
+            <div class="stub-header">
+                BOARDING PASS
+            </div>
+            <div class="stub-content">
+                <div class="box" style="margin-bottom: 10px;">
+                    <span class="label">Passenger</span>
+                    <span class="value">TRUHLAROVA/K</span>
                 </div>
-                <div class="field" style="margin-bottom: 10px;">
-                    <span class="label">Odkud</span>
-                    <span class="value" style="font-size: 14px;">Praha (PRG)</span>
+                <div class="box" style="margin-bottom: 10px;">
+                    <span class="label">From</span>
+                    <span class="value">PRAGUE (PRG)</span>
                 </div>
-                <div class="field">
-                    <span class="label">Kam</span>
-                    <span class="value dest" style="min-width: 100px; height: 16px;"></span>
+                <div class="box" style="margin-bottom: 10px;">
+                    <span class="label">To</span>
+                    <span class="value dest-line" style="width: 150px; height: 16px;"></span>
+                </div>
+                <div class="row" style="margin-bottom: 0;">
+                    <div class="box">
+                        <span class="label">Flight</span>
+                        <span class="value">GA-030</span>
+                    </div>
+                    <div class="box">
+                        <span class="label">Seat</span>
+                        <span class="value">VIP</span>
+                    </div>
+                </div>
+                <div class="barcode">
+                    *HBD30Y*
                 </div>
             </div>
-            
-            <!-- Falešný čárový kód pro efekt -->
-            <div class="barcode">
-                ||| |||| | || ||| | | ||
+            <div class="stub-bottom">
+                ETKT 012 3030303030
             </div>
         </div>
     </div>
